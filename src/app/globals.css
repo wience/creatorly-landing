@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm Amber Color Palette */
+  --color-primary: hsl(38 95% 54%);
+  --color-primary-foreground: hsl(25 12% 8%);
+
+  --color-background: hsl(25 12% 8%);
+  --color-foreground: hsl(35 20% 92%);
+
+  --color-card: hsl(25 10% 11%);
+  --color-card-foreground: hsl(35 20% 92%);
+
+  --color-muted: hsl(25 10% 18%);
+  --color-muted-foreground: hsl(35 10% 60%);
+
+  --color-border: hsl(25 10% 18%);
+  --color-input: hsl(25 10% 18%);
+
+  --color-ring: hsl(38 95% 54%);
+
+  /* Gradient colors */
+  --color-gradient-start: hsl(38 92% 50%);
+  --color-gradient-end: hsl(25 90% 48%);
+
+  /* Accent for special elements */
+  --color-accent: hsl(38 95% 54%);
+  --color-accent-foreground: hsl(25 12% 8%);
+
+  /* Typography */
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  /* Border radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, var(--color-gradient-start) 0%, var(--color-gradient-end) 100%);
+  }
+
+  .bg-gradient-primary-subtle {
+    background: linear-gradient(135deg, hsl(38 92% 50% / 0.15) 0%, hsl(25 90% 48% / 0.15) 100%);
+  }
+
+  .text-gradient-primary {
+    background: linear-gradient(135deg, var(--color-gradient-start) 0%, var(--color-gradient-end) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 40px hsl(38 92% 50% / 0.3);
+  }
+
+  .shadow-glow-sm {
+    box-shadow: 0 0 20px hsl(38 92% 50% / 0.2);
+  }
+
+  /* Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

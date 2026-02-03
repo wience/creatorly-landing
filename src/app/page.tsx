@@ -1,8 +1,8 @@
 import { Header } from "@/components/landing/Header"
 import { Hero } from "@/components/landing/Hero"
 import { Problem } from "@/components/landing/Problem"
-import { Flywheel } from "@/components/landing/Flywheel"
-import { Features } from "@/components/landing/Features"
+import { HowItWorks } from "@/components/landing/HowItWorks"
+import { SocialProof } from "@/components/landing/SocialProof"
 import { FinalCTA } from "@/components/landing/FinalCTA"
 import { Footer } from "@/components/landing/Footer"
 
@@ -13,8 +13,8 @@ export default function Home() {
       <main>
         <Hero />
         <Problem />
-        <Flywheel />
-        <Features />
+        <HowItWorks />
+        <SocialProof />
         <FinalCTA />
       </main>
       <Footer />

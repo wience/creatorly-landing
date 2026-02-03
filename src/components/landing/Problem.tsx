@@ -1,58 +1,56 @@
 "use client"
 
-import { IconClock, IconMessages, IconChartBar } from "@tabler/icons-react"
-
 const problems = [
   {
-    icon: IconClock,
-    title: "Endless Cold Outreach",
-    description: "Your team spends 20+ hours/week on emails and DMs that get ignored.",
+    number: "01",
+    title: "You're spending 20+ hours/week on outreach",
+    description: "that goes nowhere.",
   },
   {
-    icon: IconMessages,
-    title: "Negotiation Chaos",
-    description: "Every creator wants something different. Rates are all over the map. Margins suffer.",
+    number: "02",
+    title: "Every creator negotiation is chaos.",
+    description: "Rates are all over the map.",
   },
   {
-    icon: IconChartBar,
-    title: "Zero ROI Visibility",
-    description: "You're spending thousands but can't tie a single sale to a specific creator.",
+    number: "03",
+    title: "You have zero idea what's actually working.",
+    description: "$20B industry, total black box.",
   },
 ]
 
 export function Problem() {
   return (
-    <section className="py-24 sm:py-32 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-24 sm:py-32 relative bg-surface/50">
+      <div className="max-w-4xl mx-auto px-6 lg:px-8">
         {/* Section header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-            The <span className="text-gradient-primary">$20B</span> Black Box Problem
+        <div className="mb-16 animate-fade-in">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-normal text-foreground mb-4">
+            Influencer marketing is
+            <br />
+            <span className="text-gradient-sunset">broken.</span> Here&apos;s why:
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Influencer marketing is broken. Here&apos;s why:
-          </p>
         </div>
 
-        {/* Problem cards */}
-        <div className="grid md:grid-cols-3 gap-6">
+        {/* Numbered problems */}
+        <div className="space-y-12">
           {problems.map((problem, index) => (
             <div
-              key={problem.title}
-              className={`group relative p-6 sm:p-8 rounded-2xl bg-card border border-border hover:border-primary/30 transition-all duration-300 animate-fade-in-up stagger-${index + 1}`}
+              key={problem.number}
+              className={`flex gap-6 sm:gap-10 animate-fade-in-up stagger-${index + 1}`}
             >
-              {/* Icon */}
-              <div className="w-12 h-12 rounded-xl bg-gradient-primary-subtle flex items-center justify-center mb-5 group-hover:shadow-glow-sm transition-all duration-300">
-                <problem.icon size={24} className="text-primary" />
-              </div>
+              {/* Number */}
+              <span className="text-5xl sm:text-6xl font-display text-gradient-warm shrink-0 w-16 sm:w-20">
+                {problem.number}
+              </span>
 
               {/* Content */}
-              <h3 className="text-xl font-semibold text-foreground mb-3">
-                {problem.title}
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {problem.description}
-              </p>
+              <div className="pt-2">
+                <p className="text-xl sm:text-2xl lg:text-3xl text-foreground leading-snug">
+                  {problem.title}
+                  <br />
+                  <span className="text-foreground-secondary">{problem.description}</span>
+                </p>
+              </div>
             </div>
           ))}
         </div>

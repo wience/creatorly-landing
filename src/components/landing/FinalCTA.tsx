@@ -4,35 +4,33 @@ import { WaitlistForm } from "./WaitlistForm"
 
 export function FinalCTA() {
   return (
-    <section className="py-24 sm:py-32 relative">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-t from-primary/5 via-background to-background" />
+    <section id="waitlist" className="relative min-h-[80vh] flex items-center justify-center py-24 sm:py-32 overflow-hidden">
+      {/* Gradient background */}
+      <div className="absolute inset-0 bg-background" />
+      <div className="absolute inset-0 bg-gradient-sunset-radial opacity-40" />
 
-      {/* Glow effect */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/10 rounded-full blur-[120px]" />
+      {/* Top glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-sunset-top opacity-30" />
 
-      <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-10 max-w-3xl mx-auto px-6 lg:px-8 text-center">
         {/* Headline */}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-          Put Your Influencer Program
+        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-normal text-foreground mb-6 animate-fade-in">
+          Ready to put your
           <br />
-          <span className="text-gradient-primary">on Autopilot</span>
+          influencer program
+          <br />
+          <span className="text-gradient-sunset">on autopilot?</span>
         </h2>
 
         {/* Subheadline */}
-        <p className="text-lg text-muted-foreground mb-10">
+        <p className="text-lg text-foreground-secondary mb-10 animate-fade-in-up stagger-1">
           Join the waitlist for priority access when we launch.
         </p>
 
         {/* Waitlist Form */}
-        <div className="max-w-lg mx-auto mb-6">
+        <div className="max-w-md mx-auto animate-fade-in-up stagger-2">
           <WaitlistForm buttonText="Get Early Access" />
         </div>
-
-        {/* Fine print */}
-        <p className="text-sm text-muted-foreground">
-          No spam. Just launch updates.
-        </p>
       </div>
     </section>
   )
